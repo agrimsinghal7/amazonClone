@@ -1,14 +1,15 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useRef } from "react";
+import { Link } from "react-router-dom";
 import HeroBanner from "../components/HeroBanner";
 import ProductCard from "../components/ProductCard";
 import { products } from "../data/products";
 
 export default function HomePage() {
+  const dealsRef = useRef<HTMLDivElement>(null);
   const electronicsRef = useRef<HTMLDivElement>(null);
   const fashionRef = useRef<HTMLDivElement>(null);
   const homeKitchenRef = useRef<HTMLDivElement>(null);
-  const booksRef = useRef<HTMLDivElement>(null);
 
   const scroll = (ref: React.RefObject<HTMLDivElement>, direction: "left" | "right") => {
     if (ref.current) {
@@ -56,9 +57,9 @@ export default function HomePage() {
       <div className="max-w-[1500px] mx-auto px-4 -mt-48 mb-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {categoryCards.map((category) => (
-            <a
+            <Link
               key={category.title}
-              href={`#${category.link}`}
+              to={category.link}
               className="bg-white p-6 rounded shadow hover:shadow-lg transition-shadow"
             >
               <h3 className="text-xl font-bold mb-4">{category.title}</h3>
@@ -70,7 +71,7 @@ export default function HomePage() {
               <span className="text-blue-600 text-sm hover:text-orange-600 hover:underline">
                 Shop now
               </span>
-            </a>
+            </Link>
           ))}
         </div>
       </div>
@@ -86,11 +87,48 @@ export default function HomePage() {
           </div>
           <div className="relative">
             <div
-              ref={electronicsRef}
+              ref={dealsRef}
               className="flex overflow-x-auto gap-4 scrollbar-hide pb-4"
               style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
             >
               {dealsProducts.map((product) => (
+                <div key={product.id} className="min-w-[280px]">
+                  <ProductCard product={product} />
+                </div>
+              ))}
+            </div>
+            <button
+              onClick={() => scroll(dealsRef, "left")}
+              className="absolute left-0 top-1/2 -translate-y-1/2 bg-white shadow-lg p-2 rounded-full hover:bg-gray-100"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+            <button
+              onClick={() => scroll(dealsRef, "right")}
+              className="absolute right-0 top-1/2 -translate-y-1/2 bg-white shadow-lg p-2 rounded-full hover:bg-gray-100"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Electronics Section */}
+      <div className="max-w-[1500px] mx-auto px-4 mb-8">
+        <div className="bg-white p-6 rounded shadow">
+          <div className="flex items-baseline gap-2 mb-4">
+            <h2 className="text-2xl font-bold">Top Electronics</h2>
+            <a href="/#/category/Electronics" className="text-sm text-blue-600 hover:text-orange-600 hover:underline">
+              See more
+            </a>
+          </div>
+          <div className="relative">
+            <div
+              ref={electronicsRef}
+              className="flex overflow-x-auto gap-4 scrollbar-hide pb-4"
+              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+            >
+              {electronicsProducts.map((product) => (
                 <div key={product.id} className="min-w-[280px]">
                   <ProductCard product={product} />
                 </div>
@@ -112,12 +150,12 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Electronics Section */}
+      {/* Fashion Section */}
       <div className="max-w-[1500px] mx-auto px-4 mb-8">
         <div className="bg-white p-6 rounded shadow">
           <div className="flex items-baseline gap-2 mb-4">
-            <h2 className="text-2xl font-bold">Top Electronics</h2>
-            <a href="/#/category/Electronics" className="text-sm text-blue-600 hover:text-orange-600 hover:underline">
+            <h2 className="text-2xl font-bold">Fashion Trends</h2>
+            <a href="/#/category/Fashion" className="text-sm text-blue-600 hover:text-orange-600 hover:underline">
               See more
             </a>
           </div>
@@ -127,7 +165,7 @@ export default function HomePage() {
               className="flex overflow-x-auto gap-4 scrollbar-hide pb-4"
               style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
             >
-              {electronicsProducts.map((product) => (
+              {fashionProducts.map((product) => (
                 <div key={product.id} className="min-w-[280px]">
                   <ProductCard product={product} />
                 </div>
@@ -149,12 +187,12 @@ export default function HomePage() {
         </div>
       </div>
 
-      {/* Fashion Section */}
+      {/* Home & Kitchen Section */}
       <div className="max-w-[1500px] mx-auto px-4 mb-8">
         <div className="bg-white p-6 rounded shadow">
           <div className="flex items-baseline gap-2 mb-4">
-            <h2 className="text-2xl font-bold">Fashion Trends</h2>
-            <a href="/#/category/Fashion" className="text-sm text-blue-600 hover:text-orange-600 hover:underline">
+            <h2 className="text-2xl font-bold">Home & Kitchen Essentials</h2>
+            <a href="/#/category/Home & Kitchen" className="text-sm text-blue-600 hover:text-orange-600 hover:underline">
               See more
             </a>
           </div>
@@ -164,7 +202,7 @@ export default function HomePage() {
               className="flex overflow-x-auto gap-4 scrollbar-hide pb-4"
               style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
             >
-              {fashionProducts.map((product) => (
+              {homeKitchenProducts.map((product) => (
                 <div key={product.id} className="min-w-[280px]">
                   <ProductCard product={product} />
                 </div>
@@ -178,43 +216,6 @@ export default function HomePage() {
             </button>
             <button
               onClick={() => scroll(homeKitchenRef, "right")}
-              className="absolute right-0 top-1/2 -translate-y-1/2 bg-white shadow-lg p-2 rounded-full hover:bg-gray-100"
-            >
-              <ChevronRight className="w-6 h-6" />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Home & Kitchen Section */}
-      <div className="max-w-[1500px] mx-auto px-4 mb-8">
-        <div className="bg-white p-6 rounded shadow">
-          <div className="flex items-baseline gap-2 mb-4">
-            <h2 className="text-2xl font-bold">Home & Kitchen Essentials</h2>
-            <a href="/#/category/Home & Kitchen" className="text-sm text-blue-600 hover:text-orange-600 hover:underline">
-              See more
-            </a>
-          </div>
-          <div className="relative">
-            <div
-              ref={booksRef}
-              className="flex overflow-x-auto gap-4 scrollbar-hide pb-4"
-              style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-            >
-              {homeKitchenProducts.map((product) => (
-                <div key={product.id} className="min-w-[280px]">
-                  <ProductCard product={product} />
-                </div>
-              ))}
-            </div>
-            <button
-              onClick={() => scroll(booksRef, "left")}
-              className="absolute left-0 top-1/2 -translate-y-1/2 bg-white shadow-lg p-2 rounded-full hover:bg-gray-100"
-            >
-              <ChevronLeft className="w-6 h-6" />
-            </button>
-            <button
-              onClick={() => scroll(booksRef, "right")}
               className="absolute right-0 top-1/2 -translate-y-1/2 bg-white shadow-lg p-2 rounded-full hover:bg-gray-100"
             >
               <ChevronRight className="w-6 h-6" />

@@ -23,8 +23,8 @@ export default function Header() {
         {/* Logo */}
         <Link to="/" className="flex items-center hover:outline hover:outline-1 hover:outline-white p-2">
           <div className="text-2xl font-bold">
-            <span className="text-white">Amazon</span>
-            {/* <span className="text-[#FF9900]"></span> */}
+            <span className="text-white">Shop</span>
+            <span className="text-[#FF9900]">Hub</span>
           </div>
         </Link>
 
